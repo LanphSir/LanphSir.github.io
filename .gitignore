@@ -1,0 +1,16 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+
+# 本地工具产生的私有元数据（不要推到公开仓库）
+.workbuddy/
+
+# 临时文件
+*.tmp
+*.log

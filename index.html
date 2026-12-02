@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蓝鹏辉 · 前端开发工程师（AI 应用方向）</title>
+<meta name="description" content="蓝鹏辉的个人简历主页：前端开发工程师（AI 应用方向），Vue3 / Python 全栈，AI 应用落地经验，附项目界面快照、脱敏复刻版与存档佐证。">
+<style>
+:root{
+  --primary:#2b6cb0;
+  --primary-dark:#1a4971;
+  --accent:#c05621;
+  --green:#2f855a;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1a202c;
+  --text-2:#4a5568;
+  --text-3:#718096;
+  --border:#e2e8f0;
+  --code-bg:#edf2f7;
+  --radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;
+}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+/* ===== Hero ===== */
+header{
+  background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,#3182ce 100%);
+  color:#fff;padding:54px 0 46px;
+}
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.hero-main{flex:1 1 480px}
+.hero h1{font-size:2.1rem;letter-spacing:.02em;margin-bottom:6px}
+.hero .tagline{font-size:1.05rem;opacity:.92;margin-bottom:14px}
+.hero .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  border-radius:8px;padding:6px 14px;font-size:.88rem;
+}
+.stat b{font-size:1.15rem;margin-right:2px}
+.hero-side{flex:0 0 auto;font-size:.92rem}
+.hero-side .row{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}
+.hero-side .k{opacity:.65;width:64px;flex:none}
+.hero-side a{color:#fff}
+.verify{
+  margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:10px 14px;font-size:.88rem;
+}
+.verify b{color:#fff}
+.verify a{color:#fff;text-decoration:underline}
+
+nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--text-2);padding:12px 16px;font-size:.92rem;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{color:var(--primary);text-decoration:none;border-bottom-color:var(--primary)}
+
+section{padding:50px 0 10px}
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec-title h2{font-size:1.35rem}
+.sec-title .num{color:var(--primary);font-weight:700;font-size:1.5rem;opacity:.35;font-variant-numeric:tabular-nums}
+.sec-title .line{flex:1;height:1px;background:var(--border)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:18px}
+.card h3{font-size:1.08rem;margin-bottom:4px}
+.card .meta{color:var(--text-3);font-size:.88rem;margin-bottom:12px}
+.card .meta .tag{display:inline-block;background:var(--code-bg);color:var(--text-2);border-radius:4px;padding:1px 8px;font-size:.8rem;margin-right:6px}
+.card ul{padding-left:1.2em;color:var(--text-2)}
+.card li{margin-bottom:7px}
+.card li b{color:var(--text)}
+
+.proj{display:flex;flex-wrap:wrap;gap:20px}
+.proj-body{flex:1 1 560px;min-width:0}
+.proj-nums{flex:0 1 210px;border-left:2px solid var(--border);padding-left:16px;display:flex;flex-direction:column;gap:8px}
+.proj-nums .n{font-size:1.25rem;font-weight:700;color:var(--primary)}
+.proj-nums .l{font-size:.8rem;color:var(--text-3)}
+.proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.proj-head .links{font-size:.85rem}
+.proj-head .links a{margin-right:12px}
+.badge{display:inline-block;font-size:.75rem;border-radius:20px;padding:1px 10px;background:#e8f1fa;color:var(--primary);border:1px solid #bcd4ec;margin-left:8px;vertical-align:2px}
+.badge.offline{background:#fdf0e6;color:var(--accent);border-color:#f0c8a8}
+.badge.live{background:#e6f4ea;color:var(--green);border-color:#b7dfc4}
+.badge.archive{background:#f3edfa;color:#6b46a5;border-color:#d6c3ee}
+
+/* ===== 快照 ===== */
+.hint{font-size:.86rem;color:var(--text-2);background:var(--code-bg);border-left:3px solid var(--primary);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:18px}
+.hint b{color:var(--text)}
+.snap-group{margin-bottom:30px}
+.snap-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px dashed var(--border)}
+.snap-group-head h3{font-size:1.05rem}
+.snap-group-head .count{font-size:.8rem;color:var(--text-3)}
+.snap-group-head .src{margin-left:auto;font-size:.82rem}
+.snap-group-head .desc{width:100%;font-size:.86rem;color:var(--text-3)}
+.snap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.snap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .15s}
+.snap:hover{transform:translateY(-3px)}
+.snap img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--code-bg)}
+.snap img.tall{object-fit:contain;aspect-ratio:auto;max-height:340px;margin:0 auto;width:auto;padding:10px}
+.snap .cap{padding:10px 14px;font-size:.86rem;color:var(--text-3);border-top:1px solid var(--border)}
+.snap .cap b{display:block;color:var(--text);font-size:.93rem;margin-bottom:1px}
+
+/* 存档特色卡（竖长图） */
+.archive-card{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.archive-card .shot{flex:0 1 220px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:8px;cursor:zoom-in}
+.archive-card .shot img{width:100%;display:block;max-height:460px;object-fit:contain}
+.archive-card .note{flex:1 1 380px;min-width:0}
+.archive-card .note h3{font-size:1.05rem;margin-bottom:8px}
+.archive-card .note p{font-size:.9rem;color:var(--text-2);margin-bottom:10px}
+.archive-card .note ul{padding-left:1.2em;font-size:.88rem;color:var(--text-2)}
+.archive-card .note li{margin-bottom:5px}
+
+/* 佐证材料 */
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.evidence-grid .snap img{aspect-ratio:3/2;object-fit:cover;object-position:center}
+
+/* 灯箱 */
+#lightbox{position:fixed;inset:0;background:rgba(15,20,30,.9);z-index:100;display:none;align-items:center;justify-content:center;padding:5vh 5vw;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100%;max-height:82vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);cursor:default}
+#lightbox .lb-cap{position:absolute;bottom:3vh;color:#e2e8f0;font-size:.92rem;text-align:center;padding:0 12px}
+#lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:0;width:42px;height:60px;font-size:1.6rem;border-radius:8px;cursor:pointer}
+#lightbox .lb-nav:hover{background:rgba(255,255,255,.3)}
+#lightbox #lb-prev{left:2vw}#lightbox #lb-next{right:2vw}
+#lightbox .lb-count{position:absolute;top:3vh;color:#cbd5e0;font-size:.85rem;font-variant-numeric:tabular-nums}
+
+/* ===== 时间线 / 技能 / 页脚 ===== */
+.timeline{border-left:2px solid var(--border);padding-left:22px}
+.timeline .tl-item{position:relative;padding-bottom:16px}
+.timeline .tl-item::before{content:"";position:absolute;left:-28px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:2px solid var(--card);box-shadow:0 0 0 2px var(--primary)}
+.timeline .date{font-size:.85rem;color:var(--text-3);margin-bottom:2px}
+.timeline h3{font-size:1rem}
+.timeline p{font-size:.9rem;color:var(--text-2)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.skill-card h3{font-size:.95rem;color:var(--primary);margin-bottom:10px;border-bottom:1px dashed var(--border);padding-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:.82rem;color:var(--text-2)}
+.chip.hl{background:#e8f1fa;border-color:#bcd4ec;color:var(--primary);font-weight:600}
+footer{margin-top:56px;padding:26px 0 34px;border-top:1px solid var(--border);color:var(--text-3);font-size:.85rem;text-align:center}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media (max-width:640px){
+  .hero{flex-direction:column;align-items:flex-start}
+  .proj-nums{flex-direction:row;flex-wrap:wrap;gap:16px;border-left:0;border-top:1px solid var(--border);padding:10px 0 0}
+  .proj-nums .item{min-width:80px}
+  .snap-group-head .src{margin-left:0;width:100%}
+  section{padding:38px 0 8px}
+  #lightbox .lb-nav{width:34px;height:48px}
+}
+@media print{
+  nav,#lightbox{display:none!important}
+  header{background:var(--primary-dark)!important;-webkit-print-color-adjust:exact}
+  body{background:#fff}
+  .card,.skill-card{box-shadow:none;break-inside:avoid}
+  section{padding:20px 0 4px}
+  #snapshots .snap-grid,#snapshots .archive-card,#evidence{display:none}
+  a{color:var(--primary)}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Hero ============ -->
+<header id="top">
+  <div class="wrap hero">
+    <div class="hero-main">
+      <h1>蓝鹏辉</h1>
+      <div class="tagline">前端开发工程师 · AI 应用方向 &nbsp;|&nbsp; Vue3 / Python · 开源 AI 项目部署与落地</div>
+      <div class="stats">
+        <div class="stat"><b>2.5</b>年前端经验</div>
+        <div class="stat"><b>300</b>人规模赛事平台</div>
+        <div class="stat"><b>70%</b>独立开发占比</div>
+        <!-- <div class="stat"><b>5</b>个可查证项目</div> -->
+      </div>
+      <div class="verify">
+        <b>项目可验证：</b>原公司项目线上环境已下线，现已提供<a href="https://github.com/LanphSir/pingfen-rebuild" target="_blank" rel="noopener">脱敏复刻版</a>（内置示例库，可本地一键运行）、<a href="#snapshots">22 张界面快照</a>与 <a href="#evidence">培训课佐证材料</a>。
+      </div>
+    </div>
+    <div class="hero-side">
+      <!-- TODO: 替换为真实联系方式 -->
+      <div class="row"><span class="k">电话</span><span>15170714796</span></div>
+      <div class="row"><span class="k">邮箱</span><span>tczaftw@163.com</span></div>
+      <div class="row"><span class="k">GitHub</span><a href="https://github.com/LanphSir" target="_blank" rel="noopener">github.com/LanphSir</a></div>
+      <div class="row"><span class="k">期望城市</span><span>福建 · 厦门</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#top">简介</a>
+    <a href="#projects">项目经验</a>
+    <a href="#snapshots">界面快照</a>
+    <a href="#evidence">佐证材料</a>
+    <a href="#experience">工作经历</a>
+    <a href="#skills">专业技能</a>
+    <a href="#education">教育背景</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 简介 ============ -->
+<section id="intro">
+  <div class="card">
+    <p style="color:var(--text-2)">
+      前端开发工程师，两年半经验，核心方向是<b>「把 AI 能力做成产品」</b>。在厦门科睿达通负责网站开发与 AI 应用落地期间，
+      独立完成约 70% 代码开发上线了<b> 300 人规模的 AI 解剖应用大赛线上评分平台</b>（4 赛道 × 4 评分维度 × 7 天赛程，全程零数据事故）；
+      日常负责轻量级开源模型（Qwen / DeepSeek / Llama / Gemma）与开源 AI 项目（Ollama / vLLM / n8n）的部署、应用与二次开发，
+      并作为讲师参与第一届 AI 赋能解剖应用培训。长期维护三个个人开源项目，工程化习惯完整（测试 / 迁移 / 容器化 / 界面快照）。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 项目 ============ -->
+<section id="projects">
+  <div class="sec-title"><span class="num">01</span><h2>项目经验</h2><span class="line"></span></div>
+
+  <!-- 项目一：原版评分平台 -->
+  <div class="card">
+    <div class="proj">
+      <div class="proj-body">
+        <div class="proj-head">
+          <h3>第一届 AI 赋能解剖应用大赛 · 线上评分平台<span class="badge offline">原线上环境已下线</span></h3>
+          <div class="links"><a href="#snap-pingfen">查看界面快照 →</a></div>
+        </div>
+        <div class="meta"><span class="tag">主要负责人</span><span class="tag">Vue3 + Element Plus</span><span class="tag">Python + Flask</span></div>
+        <ul>
+          <li><b>从 0 到 1 独立交付约 70% 代码</b>：覆盖前后端主体、多角色权限与评分统计，支撑约 300 件作品、4 个赛道、7 天赛程。</li>
+          <li><b>可配置评分模型</b>：「评委 × 作品 × 维度」三表结构，4 个维度的权重 / 去极值规则做成后台配置，需求变更不改代码。</li>
+          <li><b>数据一致性</b>：评分提交幂等处理（唯一约束 + 网络重试安全），防重复计分；评委端断网草稿暂存、恢复续传。</li>
+          <li><b>多角色权限隔离</b>：管理员 / 评委 / 选手三端分离，评委仅可见被分配作品，替代线下表格统计，实时出分。</li>
+        </ul>
+      </div>
+      <div class="proj-nums">
+        <div class="item"><div class="n">≈300</div><div class="l">参赛作品</div></div>
+        <div class="item"><div class="n">4×4</div><div class="l">赛道 × 评分维度</div></div>
+        <div class="item"><div class="n">7 天</div><div class="l">赛程零数据事故</div></div>
+        <div class="item"><div class="n">70%</div><div class="l">个人开发占比</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 项目二：复刻版（新增） -->
+  <div class="card" style="border-left:3px solid var(--green)">
+    <div class="proj">
+      <div class="proj-body">
+        <div class="proj-head">
+          <h3>评分平台 · 脱敏复刻版<span class="badge live">可本地运行</span></h3>
+          <div class="links">
+            <a href="https://github.com/LanphSir/pingfen-rebuild" target="_blank" rel="noopener">源码仓库 →</a>
+            <a href="#snap-pingfen">8 张快照 →</a>
+          </div>
+        </div>
+        <div class="meta"><span class="tag">求职演示用</span><span class="tag">与原公司代码无关</span><span class="tag">Vue3 + Vite 5 + Element Plus + ECharts</span><span class="tag">FastAPI + Pydantic v2 + SQLite</span></div>
+        <ul>
+          <li><b>为什么做</b>：原系统随公司域名迁移下线，为便于展示与验证，按同一业务流程重新实现一份求职演示版，<b>数据全部脱敏、真实运行数据不入库</b>。</li>
+          <li><b>功能完整度</b>：访客 / 选手 / 评委 / 管理员四角色，覆盖赛事通知、报名与作品提交、在线评分、榜单公示、后台赛事配置与评委分配、数据看板与榜单导出。</li>
+          <li><b>工程细节</b>：JWT + RBAC 鉴权、统一 <code>/api/v1</code> 响应结构、图形验证码与登录失败锁定、字段级审计日志、分片上传与断点续传、ETag 条件请求缓存。</li>
+          <li><b>质量保障</b>：pytest + Vitest + Playwright 三层测试、GitHub Actions CI、构建体积检查；内置示例库与示例账号，克隆后两条命令即可启动。</li>
+        </ul>
+      </div>
+      <div class="proj-nums">
+        <div class="item"><div class="n">3 角色</div><div class="l">权限体系</div></div>
+        <div class="item"><div class="n">8 张</div><div class="l">真实渲染快照</div></div>
+        <!-- <div class="item"><div class="n">3 层</div><div class="l">自动化测试</div></div> -->
+        <!-- <div class="item"><div class="n">CI</div><div class="l">GitHub Actions</div></div> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 项目三：虚拟影像平台 -->
+  <div class="card">
+    <div class="proj">
+      <div class="proj-body">
+        <div class="proj-head">
+          <h3>线上虚拟影像展示平台<span class="badge archive">仅存 Internet Archive 首页存档</span></h3>
+          <div class="links"><a href="#snap-archive">查看存档快照 →</a></div>
+        </div>
+        <div class="meta"><span class="tag">长期维护负责人</span><span class="tag">PHP + jQuery</span><span class="tag">原域名 krvr.cn</span></div>
+        <ul>
+          <li><b>存量架构维护与演进</b>：负责老框架页面的维护、升级与定制化修改，改前评估回归面、灰度验证，长期零重大回退。</li>
+          <li><b>补齐后端缺口</b>：原系统缺少后端数据管理支持，独立补齐轻量接口层实现页面动态化。</li>
+          <li><b>无侵入引入 AI 能力</b>：AI 推理作为独立服务部署，通过接口网关接入老系统，前端零重构获得新能力。</li>
+          <li><b>存档说明</b>：原站已迁移下线，Internet Archive 仅保留<b>首页完整图片</b>，其余页面存档不完整，故此处只展示首页快照。</li>
+        </ul>
+      </div>
+      <div class="proj-nums">
+        <div class="item"><div class="n">2.5 年</div><div class="l">持续维护</div></div>
+        <!-- <div class="item"><div class="n">1 页</div><div class="l">完整存档快照</div></div> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 项目四：QuickLauncher -->
+  <div class="card">
+    <div class="proj">
+      <div class="proj-body">
+        <div class="proj-head">
+          <h3>QuickLauncher · 桌面快捷启动器<span class="badge">开源</span></h3>
+          <div class="links">
+            <a href="https://github.com/LanphSir/QuickLauncher" target="_blank" rel="noopener">源码仓库 →</a>
+            <a href="#snap-ql">界面快照 →</a>
+          </div>
+        </div>
+        <div class="meta"><span class="tag">Electron</span><span class="tag">Vue3</span><span class="tag">插件化架构</span><span class="tag">14 张界面快照</span></div>
+        <ul>
+          <li><b>插件系统设计</b>：自定义插件协议 + 权限网关，插件可访问的能力受控；配套插件开发指南与架构文档。</li>
+          <li><b>进程级隔离</b>：插件运行在独立进程，单个插件崩溃不影响主程序。</li>
+          <li><b>健壮性细节</b>：快捷键注册冲突检测与失败回滚等边界处理。</li>
+          <li><b>AI 能力集成</b>：内置 AI 设置面板与 AI 对话页，计算器等功能以插件形式接入（见界面快照）。</li>
+        </ul>
+      </div>
+      <div class="proj-nums">
+        <div class="item"><div class="n">14</div><div class="l">界面快照</div></div>
+        <div class="item"><div class="n">5 篇</div><div class="l">架构 / 开发文档</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 项目五：blog-vue -->
+  <div class="card">
+    <div class="proj">
+      <div class="proj-body">
+        <div class="proj-head">
+          <h3>blog-vue · 全栈博客<span class="badge">开源</span></h3>
+          <div class="links">
+            <a href="https://github.com/LanphSir/blog-vue" target="_blank" rel="noopener">源码仓库 →</a>
+            <a href="#snap-blog">界面快照 →</a>
+          </div>
+        </div>
+        <div class="meta"><span class="tag">Vue3 + FastAPI</span><span class="tag">SQLAlchemy 2.0</span>
+          <!-- <span class="tag">Alembic</span><span class="tag">Docker</span> -->
+        </div>
+        <ul>
+          <li><b>前后台完整闭环</b>：前台展示 + 后台管理，文章 / 分类 / 标签 / 导航 / 公告 / 轮播 / 友链 / 站点配置全部由后台动态驱动。</li>
+          <li><b>交互细节</b>：全站搜索（Ctrl/Cmd+K）、Markdown 编辑与目录、评论嵌套回复与验证码防刷、媒体库按日期归档与回收站、暗色主题与多套外观方案。</li>
+          <li><b>工程化完整</b>：pytest 后端测试、ruff / ESLint / Prettier 检查、Alembic 数据库迁移、Docker Compose 一键部署、RSS 订阅。</li>
+        </ul>
+      </div>
+      <div class="proj-nums">
+        <div class="item"><div class="n">6 张</div><div class="l">界面快照</div></div>
+        <div class="item"><div class="n">全栈</div><div class="l">独立交付</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 界面快照 ============ -->
+<section id="snapshots">
+  <div class="sec-title"><span class="num">02</span><h2>界面快照</h2><span class="line"></span></div>
+
+  <div class="hint">
+    <b>快照来源说明：</b>评分平台为<a href="https://github.com/LanphSir/pingfen-rebuild" target="_blank" rel="noopener">脱敏复刻版</a>在内置示例库上的真实页面渲染（非原公司代码）；
+    QuickLauncher 与 blog-vue 快照取自各自仓库 <code>docs/</code> 目录；虚拟影像平台为 Internet Archive 首页存档。
+    点击任意图片可放大浏览，支持 <b>← →</b> 切换、<b>Esc</b> 关闭。
+  </div>
+
+  <!-- 组 1：评分平台复刻版 8 张 -->
+  <div class="snap-group" id="snap-pingfen">
+    <div class="snap-group-head">
+      <h3>评分平台 · 脱敏复刻版</h3><span class="count">8 张</span>
+      <span class="src">来源：<a href="https://github.com/LanphSir/pingfen-rebuild/tree/main/frontend/e2e-screenshots" target="_blank" rel="noopener">仓库 e2e-screenshots →</a></span>
+      <div class="desc">访客、选手、评委、管理端四类角色的核心流程，均由脱敏示例库真实渲染生成。</div>
+    </div>
+    <div class="snap-grid">
+      <figure class="snap"><img src="snapshots/pingfen/01-entrance.png" alt="首页门户" data-cap="评分平台 · 首页门户"><figcaption class="cap"><b>首页门户</b>赛事说明与入口</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/02-inform.png" alt="赛事通知" data-cap="评分平台 · 赛事通知"><figcaption class="cap"><b>赛事通知</b>通知列表与附件</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/03-score.png" alt="榜单查看" data-cap="评分平台 · 榜单查看"><figcaption class="cap"><b>榜单查看</b>成绩公示与排名</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/04-upload.png" alt="作品上传" data-cap="评分平台 · 作品上传"><figcaption class="cap"><b>作品上传</b>分片上传 / 断点续传</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/05-rate-index.png" alt="评分首页" data-cap="评分平台 · 评分首页"><figcaption class="cap"><b>评分首页</b>评委待评 / 已评工作台</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/06-rate-works.png" alt="全部作品（评委只读）" data-cap="评分平台 · 全部作品（评委只读）"><figcaption class="cap"><b>全部作品</b>评委只读视图</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/07-manage-organization.png" alt="后台组织机构管理" data-cap="评分平台 · 后台组织机构管理"><figcaption class="cap"><b>组织机构管理</b>管理端配置</figcaption></figure>
+      <figure class="snap"><img src="snapshots/pingfen/08-manage-config.png" alt="后台赛事配置" data-cap="评分平台 · 后台赛事配置"><figcaption class="cap"><b>赛事配置</b>阶段开关与权重配置</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 组 2：虚拟影像平台存档（仅首页） -->
+  <div class="snap-group" id="snap-archive">
+    <div class="snap-group-head">
+      <h3>线上虚拟影像展示平台 · 历史存档</h3><span class="count">1 张</span>
+      <span class="src">来源：<a href="https://web.archive.org/web/*/krvr.cn" target="_blank" rel="noopener">Internet Archive / krvr.cn →</a></span>
+      <div class="desc">原域名 krvr.cn 已迁移下线，仅首页存有完整图片；其余页面存档不完整，故只展示首页。</div>
+    </div>
+    <div class="card archive-card">
+      <div class="shot">
+        <img src="snapshots/archive/krvr-home.jpeg" alt="虚拟影像平台首页存档" data-cap="虚拟影像平台 · 首页完整存档（Internet Archive / krvr.cn）">
+      </div>
+      <div class="note">
+        <h3>首页完整存档（长图）</h3>
+        <p>虚拟影像展示平台首页：按蝴蝶 / 人体标本 / 数字切片 / 高清影像 / 脑切片等分类组织的影像资源展示，与「解剖影像」业务方向一致。</p>
+        <ul>
+          <li>截图时间：2026-09-11 取自 Internet Archive 存档页</li>
+          <li>站点状态：原域名 <b>krvr.cn</b> 已迁移，线上环境不可访问</li>
+          <li>存档局限：<b>仅首页完整</b>，其余页面无完整快照</li>
+          <li>本图仅作历史项目存在性佐证，不代表当前线上服务</li>
+        </ul>
+        <p style="margin-top:10px"><a href="https://web.archive.org/web/20251201000000*/krvr.cn" target="_blank" rel="noopener">在 Internet Archive 查看该域名存档（注意网络） →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 组 3：QuickLauncher -->
+  <div class="snap-group" id="snap-ql">
+    <div class="snap-group-head">
+      <h3>QuickLauncher</h3><span class="count">7 张精选 / 仓库共 14 张</span>
+      <span class="src">来源：<a href="https://github.com/LanphSir/QuickLauncher/tree/main/docs/snapshots" target="_blank" rel="noopener">仓库 docs/snapshots →</a></span>
+      <div class="desc">主界面、应用搜索、插件详情、AI 设置、计算器插件与 AI 对话页；另见仓库 <a href="https://github.com/LanphSir/QuickLauncher/blob/main/docs/ui-snapshot.md" target="_blank" rel="noopener">ui-snapshot.md</a> / <a href="https://github.com/LanphSir/QuickLauncher/blob/main/docs/architecture.md" target="_blank" rel="noopener">architecture.md</a>。</div>
+    </div>
+    <div class="snap-grid">
+      <figure class="snap"><img src="snapshots/quicklauncher/01-home.png" alt="主界面" data-cap="QuickLauncher · 主界面"><figcaption class="cap"><b>主界面</b>快捷启动器首页</figcaption></figure>
+      <figure class="snap"><img src="snapshots/quicklauncher/02-search-app.png" alt="应用搜索" data-cap="QuickLauncher · 应用搜索"><figcaption class="cap"><b>应用搜索</b>快速检索与启动</figcaption></figure>
+      <figure class="snap"><img src="snapshots/quicklauncher/04-apps.png" alt="应用管理" data-cap="QuickLauncher · 应用管理"><figcaption class="cap"><b>应用管理</b>已注册应用列表</figcaption></figure>
+      <figure class="snap"><img src="snapshots/quicklauncher/06-plugin-detail.png" alt="插件详情" data-cap="QuickLauncher · 插件详情"><figcaption class="cap"><b>插件详情</b>插件协议与权限</figcaption></figure>
+      <figure class="snap"><img src="snapshots/quicklauncher/10-settings-ai.png" alt="AI 设置" data-cap="QuickLauncher · AI 设置"><figcaption class="cap"><b>AI 设置</b>模型与服务配置</figcaption></figure>
+      <figure class="snap"><img src="snapshots/quicklauncher/13-calculator.png" alt="计算器插件" data-cap="QuickLauncher · 计算器插件"><figcaption class="cap"><b>计算器插件</b>插件化功能示例</figcaption></figure>
+      <figure class="snap"><img src="snapshots/quicklauncher/14-ai-chat.png" alt="AI 对话" data-cap="QuickLauncher · AI 对话"><figcaption class="cap"><b>AI 对话</b>内置对话页</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 组 4：blog-vue -->
+  <div class="snap-group" id="snap-blog">
+    <div class="snap-group-head">
+      <h3>blog-vue</h3><span class="count">6 张</span>
+      <span class="src">来源：<a href="https://github.com/LanphSir/blog-vue/tree/main/docs/screenshots" target="_blank" rel="noopener">仓库 docs/screenshots →</a></span>
+      <div class="desc">前台首页、文章详情、评论区、评论验证码，以及后台仪表盘与评论管理。</div>
+    </div>
+    <div class="snap-grid">
+      <figure class="snap"><img src="snapshots/blog-vue/home.png" alt="前台首页" data-cap="blog-vue · 前台首页"><figcaption class="cap"><b>前台首页</b>Hero 轮播与栏目分区</figcaption></figure>
+      <figure class="snap"><img src="snapshots/blog-vue/post.png" alt="文章详情" data-cap="blog-vue · 文章详情"><figcaption class="cap"><b>文章详情</b>Markdown 渲染与目录</figcaption></figure>
+      <figure class="snap"><img src="snapshots/blog-vue/comments.png" alt="评论区" data-cap="blog-vue · 评论区"><figcaption class="cap"><b>评论区</b>嵌套回复与置顶徽标</figcaption></figure>
+      <figure class="snap"><img src="snapshots/blog-vue/captcha.png" alt="评论验证码" data-cap="blog-vue · 评论验证码"><figcaption class="cap"><b>评论验证码</b>图形验证码防刷</figcaption></figure>
+      <figure class="snap"><img src="snapshots/blog-vue/admin-dashboard.png" alt="后台仪表盘" data-cap="blog-vue · 后台仪表盘"><figcaption class="cap"><b>后台仪表盘</b>内容统计与管理入口</figcaption></figure>
+      <figure class="snap"><img src="snapshots/blog-vue/admin-comments.png" alt="评论管理" data-cap="blog-vue · 评论管理"><figcaption class="cap"><b>评论管理</b>审核 / 回收站 / 批量操作</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 其他材料 ============ -->
+<section id="evidence">
+  <div class="sec-title"><span class="num">03</span><h2>其他</h2><span class="line"></span></div>
+  <!-- <div class="hint">
+    以下为公开可查的第三方佐证，用于说明<b>讲师经历</b>与公司项目的历史存在性；与项目界面快照分开陈列。
+  </div> -->
+  <div class="evidence-grid">
+    <figure class="snap" style="cursor:default">
+      <a href="snapshots/evidence/training-course.png" target="_blank" rel="noopener" title="点击查看原图">
+        <img src="snapshots/evidence/training-course.png" alt="AI 赋能解剖应用培训班实操教学现场">
+      </a>
+      <figcaption class="cap"><b>培训班实操教学现场</b>第一届 AI 赋能解剖应用培训班 · 讲师 <br/>
+      <a href="https://mp.weixin.qq.com/s/n9qBUsRb7_mp2PI9Jaa0uw" target="_blank" rel="noopener">第一届 AI 赋能解剖应用培训班 · 官方推送 →</a>
+      </figcaption>
+    </figure>
+    <!-- <div class="card" style="margin-bottom:0">
+      <h3>公开报道与存档</h3>
+      <div class="meta">可作为任职与项目经历的旁证</div>
+      <ul>
+        <li><b><a href="https://mp.weixin.qq.com/s/n9qBUsRb7_mp2PI9Jaa0uw" target="_blank" rel="noopener">第一届 AI 赋能解剖应用培训班 · 官方推送 →</a></b><br><span style="font-size:.85rem;color:var(--text-3)">含实操教学现场记录，对应简历中的讲师经历</span></li>
+        <li><b><a href="https://web.archive.org/web/*/krvr.cn" target="_blank" rel="noopener">krvr.cn · Internet Archive 存档 →</a></b><br><span style="font-size:.85rem;color:var(--text-3)">虚拟影像展示平台首页历史快照</span></li>
+        <li><b><a href="https://github.com/LanphSir/pingfen-rebuild" target="_blank" rel="noopener">评分平台脱敏复刻版 →</a></b><br><span style="font-size:.85rem;color:var(--text-3)">内置示例库与示例账号，可本地运行验证</span></li>
+      </ul>
+      <p style="font-size:.84rem;color:var(--text-3);margin-top:12px">其他可选佐证：赛事通知、评分结果导出表、社保 / 任职记录（面试时按需提供，不公开陈列）。</p>
+    </div> -->
+  </div>
+</section>
+
+<!-- ============ 工作经历 ============ -->
+<section id="experience">
+  <div class="sec-title"><span class="num">04</span><h2>工作经历</h2><span class="line"></span></div>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="date">2023.05 — 2026.03</div>
+        <h3>厦门科睿达通科技有限公司 · 前端开发工程师</h3>
+        <p>负责公司网站相关开发与维护（含 krvr.cn 虚拟影像平台维护与调整）；研究 AI 相关应用（轻量级小模型部署、开源 AI 项目部署 / 应用与二次开发）；
+          作为<b>讲师</b>参与<a href="https://mp.weixin.qq.com/s/n9qBUsRb7_mp2PI9Jaa0uw" target="_blank" rel="noopener">第一届 AI 赋能解剖应用培训班</a>实操教学；主导交付 AI 赛事线上评分平台。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 技能 ============ -->
+<section id="skills">
+  <div class="sec-title"><span class="num">05</span><h2>专业技能</h2><span class="line"></span></div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <h3>前端</h3>
+      <div class="chips">
+        <span class="chip hl">Vue3</span><span class="chip hl">Vite</span><span class="chip">TypeScript</span><span class="chip">Element Plus</span><span class="chip">Pinia</span><span class="chip">Vue Router 4</span><span class="chip">ECharts</span><span class="chip">Electron</span><span class="chip">Axios</span><span class="chip">HTML / CSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>后端与数据</h3>
+      <div class="chips">
+        <span class="chip hl">Python</span><span class="chip">Flask</span><span class="chip">FastAPI</span>
+        <span class="chip">SQLAlchemy 2.0</span><span class="chip">SQLite / MySQL</span>
+        <!-- <span class="chip">Alembic</span> -->
+        <span class="chip">JWT / RBAC</span><span class="chip">RESTful API</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>AI 应用落地</h3>
+      <div class="chips">
+        <span class="chip hl">Qwen</span><span class="chip hl">DeepSeek</span><span class="chip hl">Ollama</span><span class="chip hl">vLLM</span><span class="chip">Llama / Gemma</span><span class="chip">n8n</span><span class="chip">RAG</span>
+        <!-- <span class="chip">Prompt / Function Calling</span> -->
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>工程化与质量</h3>
+      <div class="chips">
+        <!-- <span class="chip">pytest</span><span class="chip">Vitest</span><span class="chip">Playwright</span> -->
+        <span class="chip">GitHub Actions</span><span class="chip">ESLint / Prettier</span><span class="chip">Docker Compose</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">分片上传 / 断点续传</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 教育 ============ -->
+<section id="education">
+  <div class="sec-title"><span class="num">06</span><h2>教育背景</h2><span class="line"></span></div>
+  <div class="card">
+    <!-- TODO: 按真实情况补充院校 / 专业 / 时间 -->
+    <p><b> 江西工业工程职业技术学院 </b> · 软件技术 · 大专 &nbsp;&nbsp;2017 — 2020</p>
+    <p style="color:var(--text-3);font-size:.9rem;margin-top:4px">在校课程：Java 程序设计&nbsp;&nbsp;JavaWeb 程序设计&nbsp;&nbsp;JavaScript 程序设计&nbsp;&nbsp;HTML5/CSS3&nbsp;&nbsp;Oracle/MySQL 数据库 &nbsp;&nbsp;Linux 操作系统 </p>
+    <p style="color:var(--text-3);font-size:.9rem;margin-top:4px">技能证书：全国计算机二级C语言 2018.3</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 蓝鹏辉 · 由 <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> 托管 · 界面快照均为本地资源</span>
+    <span>脱敏复刻版与存档快照仅作求职演示 </span>
+  </div>
+</footer>
+
+<!-- 灯箱 -->
+<div id="lightbox">
+  <div class="lb-count" id="lb-count"></div>
+  <button class="lb-nav" id="lb-prev" aria-label="上一张">‹</button>
+  <img id="lb-img" src="" alt="快照大图">
+  <button class="lb-nav" id="lb-next" aria-label="下一张">›</button>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function(){
+  // 仅快照区 22 张进入轮播序列；佐证材料图单独展示，不混入计数
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('#snapshots .snap img[data-cap], #snapshots .archive-card img[data-cap]'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbCount = document.getElementById('lb-count');
+  var idx = -1;
+
+  function show(i){
+    if(!imgs.length) return;
+    idx = (i + imgs.length) % imgs.length;
+    var el = imgs[idx];
+    lbImg.src = el.src;
+    lbCap.textContent = el.getAttribute('data-cap') || el.alt || '';
+    lbCount.textContent = (idx+1) + ' / ' + imgs.length;
+    lb.classList.add('open');
+  }
+  imgs.forEach(function(el){
+    var host = el.closest('.snap') || el.closest('.shot');
+    if(host) host.style.cursor = 'zoom-in';
+    el.addEventListener('click', function(e){ e.stopPropagation(); show(imgs.indexOf(el)); });
+    if(host) host.addEventListener('click', function(){ show(imgs.indexOf(el)); });
+  });
+  document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+  document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click', function(){ lb.classList.remove('open'); });
+  lbImg.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') lb.classList.remove('open');
+    if(e.key === 'ArrowLeft') show(idx-1);
+    if(e.key === 'ArrowRight') show(idx+1);
+  });
+})();
+</script>
+</body>
+</html>
